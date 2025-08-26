@@ -126,8 +126,6 @@ class CartView(ModelViewSet):
     @action(detail=True, methods=['post'], url_path='checkout', url_name='checkout')
     def checkout(self, request, pk=None):
         cart = self.get_object()
-        if cart.status != 'active':
-            return Response({'error': 'Cart is not active'}, status=status.HTTP_400_BAD_REQUEST)
         cart.status = 'checked_out'
         cart.save()
         return Response({'message': 'Checkout successful'}, status=status.HTTP_200_OK)
